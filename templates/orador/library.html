@@ -1,0 +1,307 @@
+{% extends 'base.html' %}
+
+{% block title %}Biblioteca Pública — OradorPDF{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Premium Library Styles */
+    .library-hero {
+        background: linear-gradient(135deg, #1e1b4b 0%, #311042 100%);
+        border-radius: 1.5rem;
+        padding: 3rem 2rem;
+        color: white;
+        margin-bottom: 2.5rem;
+        box-shadow: 0 10px 30px -5px rgba(49, 16, 66, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .library-hero::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, rgba(0,0,0,0) 70%);
+        border-radius: 50%;
+    }
+
+    .library-title {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 800;
+        font-size: 2.25rem;
+        letter-spacing: -0.03em;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(to right, #ffffff, #c7d2fe);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .search-container {
+        position: relative;
+        max-width: 500px;
+    }
+
+    .search-input {
+        background: rgba(255, 255, 255, 0.1) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        border-radius: 2rem !important;
+        padding: 0.75rem 1.5rem 0.75rem 3rem !important;
+        color: white !important;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+    }
+
+    .search-input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    .search-input:focus {
+        background: rgba(255, 255, 255, 0.15) !important;
+        border-color: rgba(255, 255, 255, 0.4) !important;
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25) !important;
+    }
+
+    .search-icon {
+        position: absolute;
+        left: 1.25rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 1.1rem;
+    }
+
+    /* Category Filter Pills */
+    .filter-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .filter-pill {
+        border: 1px solid var(--border-color);
+        background: var(--bg-surface);
+        color: var(--text-muted);
+        padding: 0.5rem 1.25rem;
+        border-radius: 2rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        user-select: none;
+    }
+
+    .filter-pill:hover {
+        background: var(--primary-light);
+        color: var(--primary-color);
+        border-color: var(--primary-color);
+    }
+
+    .filter-pill.active {
+        background: linear-gradient(135deg, #4f46e5, #6366f1);
+        color: white;
+        border-color: transparent;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+    }
+
+    /* PDF Premium Cards */
+    .pdf-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 1.25rem;
+        overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+    }
+
+    .pdf-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .pdf-card-body {
+        padding: 1.5rem;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .pdf-card-category {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #6366f1;
+        margin-bottom: 0.75rem;
+        display: inline-block;
+    }
+
+    .pdf-card-title {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+        line-height: 1.4;
+        margin-bottom: 0.75rem;
+        color: var(--text-main);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        height: 3.36rem; /* 2 lines */
+    }
+
+    .pdf-card-meta {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-top: auto;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .pdf-card-footer {
+        padding: 1rem 1.5rem 1.5rem;
+        background: transparent;
+        border-top: none;
+    }
+
+    .btn-listen {
+        background: linear-gradient(135deg, #4f46e5, #6366f1);
+        border: none;
+        color: white;
+        font-weight: 600;
+        border-radius: 2rem;
+        padding: 0.6rem 1.5rem;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+        transition: all 0.2s;
+    }
+
+    .btn-listen:hover {
+        background: linear-gradient(135deg, #4338ca, #4f46e5);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 15px rgba(99, 102, 241, 0.3);
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="library-hero">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <h1 class="library-title">Biblioteca Compartilhada</h1>
+            <p class="lead mb-4 text-indigo-100" style="color: #c7d2fe; opacity: 0.9;">
+                Explore e ouça livros e documentos disponibilizados publicamente pela nossa comunidade.
+            </p>
+            <div class="search-container">
+                <i class="bi bi-search search-icon"></i>
+                <input type="text" id="library-search" class="form-control search-input" placeholder="Buscar por título ou autor...">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid px-0">
+    <!-- Category Filter pills -->
+    <div class="filter-pills">
+        <div class="filter-pill active" data-category="all">Todos</div>
+        {% for category in categories %}
+            <div class="filter-pill" data-category="{{ category.name }}">{{ category.name }}</div>
+        {% endfor %}
+    </div>
+
+    <!-- Grid of PDFs -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="pdfs-grid">
+        {% for pdf in pdfs %}
+        <div class="col pdf-card-item" data-category="{{ pdf.category.name|default:'Variado' }}" data-title="{{ pdf.title|lower }}" data-author="{{ pdf.uploaded_by.username|lower }}">
+            <div class="pdf-card">
+                <div class="pdf-card-body">
+                    <span class="pdf-card-category">
+                        <i class="bi bi-tag-fill me-1"></i>{{ pdf.category.name|default:"Variado" }}
+                    </span>
+                    <h5 class="pdf-card-title" title="{{ pdf.title }}">{{ pdf.title }}</h5>
+                    
+                    <div class="pdf-card-meta">
+                        <span><i class="bi bi-person me-1"></i> {{ pdf.uploaded_by.username }}</span>
+                        <span><i class="bi bi-calendar-event me-1"></i> {{ pdf.uploaded_at|date:"d/m/Y" }}</span>
+                    </div>
+                </div>
+                <div class="pdf-card-footer">
+                    <a href="{% url 'orador:pdf_detail' pdf.id %}" class="btn btn-listen">
+                        <i class="bi bi-headphones"></i> Ouvir Agora
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5 text-muted w-100">
+            <i class="bi bi-journal-x display-4 d-block mb-3 text-secondary"></i>
+            <h5>Nenhum PDF público disponível no momento.</h5>
+            <p class="small">Seja o primeiro a compartilhar um PDF fazendo upload e marcando-o como Público!</p>
+            <a href="{% url 'orador:pdf_upload' %}" class="btn btn-primary rounded-pill px-4 mt-3">
+                <i class="bi bi-cloud-upload me-1"></i> Fazer Upload
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.getElementById('library-search');
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const pdfItems = document.querySelectorAll('.pdf-card-item');
+    
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    function filterItems() {
+        pdfItems.forEach(item => {
+            const itemCategory = item.getAttribute('data-category');
+            const itemTitle = item.getAttribute('data-title');
+            const itemAuthor = item.getAttribute('data-author');
+
+            const matchesCategory = (activeCategory === 'all' || itemCategory === activeCategory);
+            const matchesSearch = (itemTitle.includes(searchQuery) || itemAuthor.includes(searchQuery));
+
+            if (matchesCategory && matchesSearch) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    }
+
+    // Search Event
+    searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.toLowerCase().trim();
+        filterItems();
+    });
+
+    // Category Pill Click Event
+    filterPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+            filterPills.forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            activeCategory = pill.getAttribute('data-category');
+            filterItems();
+        });
+    });
+});
+</script>
+{% endblock %}
+{% endblock %}

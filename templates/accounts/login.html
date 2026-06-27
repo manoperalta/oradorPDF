@@ -1,0 +1,327 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login — OradorPDF{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Esconder a navbar na tela de login */
+    nav.navbar { 
+        display: none !important; 
+    }
+    
+    /* Remover padding do main do base.html para ocupar a tela toda */
+    main.container {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        min-height: 100vh !important;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Estilo de fundo do body com a imagem e overlay */
+    body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background: url('{% static "img/login_bg.png" %}') no-repeat center center fixed !important;
+        background-size: cover !important;
+        position: relative;
+        z-index: 0;
+    }
+    
+    /* Overlay escuro/azulado */
+    body::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: linear-gradient(135deg, rgba(5, 10, 30, 0.8) 0%, rgba(10, 20, 50, 0.9) 100%);
+        z-index: -1;
+    }
+
+    /* Conteiner Principal */
+    .login-wrapper {
+        width: 100%;
+        max-width: 420px;
+        color: #fff;
+        padding: 20px;
+        z-index: 1;
+    }
+
+    /* Cabeçalho de Logo */
+    .logo-container {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .logo-container .icon-wrapper {
+        display: inline-block;
+        position: relative;
+        margin-bottom: 15px;
+    }
+
+    .logo-container .icon-wrapper .main-icon {
+        font-size: 3.5rem;
+        background: -webkit-linear-gradient(#00c6ff, #0072ff);
+        background: linear-gradient(#00c6ff, #0072ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+    }
+    
+    .logo-container .icon-wrapper .wave-icon {
+        position: absolute;
+        right: -15px;
+        top: -5px;
+        font-size: 2rem;
+        color: #00c6ff;
+    }
+
+    .logo-container h1 {
+        font-weight: 700;
+        font-size: 1.8rem;
+        margin-bottom: 5px;
+        letter-spacing: -0.5px;
+    }
+
+    .logo-container p {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.95rem;
+    }
+
+    /* Card de Login */
+    .login-card {
+        background: rgba(15, 20, 40, 0.6);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 1.5rem;
+        padding: 2.5rem 2rem;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    .login-card h2 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 5px;
+    }
+
+    .login-card .subtitle {
+        text-align: center;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 2rem;
+    }
+
+    /* Inputs */
+    .input-group {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 0.6rem;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .input-group:focus-within {
+        border-color: #4a72ff;
+        box-shadow: 0 0 0 0.2rem rgba(74, 114, 255, 0.25);
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .input-group-text {
+        background: transparent;
+        border: none;
+        color: rgba(255, 255, 255, 0.7);
+        padding-right: 0;
+    }
+    
+    .input-group-text.end-icon {
+        padding-right: 1rem;
+        padding-left: 0.5rem;
+        cursor: pointer;
+    }
+
+    .input-group-text.end-icon:hover i {
+        color: #fff;
+    }
+
+    .form-control {
+        background: transparent !important;
+        border: none !important;
+        color: #fff !important;
+        box-shadow: none !important;
+        padding-left: 10px;
+    }
+    
+    .form-control::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+    }
+    
+    /* Autocomplete Fix for dark theme */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover, 
+    input:-webkit-autofill:focus, 
+    input:-webkit-autofill:active{
+        -webkit-box-shadow: 0 0 0 30px #1a2240 inset !important;
+        -webkit-text-fill-color: white !important;
+        transition: background-color 5000s ease-in-out 0s;
+    }
+
+    /* Checkbox & Links */
+    .form-check-label {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.7);
+        cursor: pointer;
+    }
+
+    .form-check-input {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.3);
+        cursor: pointer;
+    }
+    
+    .form-check-input:checked {
+        background-color: #4a72ff;
+        border-color: #4a72ff;
+    }
+
+    .forgot-password {
+        font-size: 0.85rem;
+        color: #4a72ff;
+        text-decoration: none;
+    }
+
+    .forgot-password:hover {
+        color: #6b8cff;
+        text-decoration: underline;
+    }
+
+    /* Button */
+    .btn-primary {
+        background: #4a72ff !important;
+        border: none !important;
+        border-radius: 0.6rem;
+        padding: 0.7rem 1rem;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        margin-top: 0.5rem;
+    }
+
+    .btn-primary:hover {
+        background: #3659db !important;
+        transform: translateY(-1px);
+    }
+
+    /* Footer Link */
+    .register-link {
+        text-align: center;
+        margin-top: 2rem;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .register-link a {
+        color: #4a72ff;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .register-link a:hover {
+        color: #6b8cff;
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="login-wrapper">
+    <div class="logo-container">
+        <div class="icon-wrapper">
+            <i class="bi bi-book-half main-icon"></i>
+            <i class="bi bi-broadcast wave-icon" style="transform: rotate(45deg);"></i>
+        </div>
+        <h1>Leitura Inteligente</h1>
+        <p>Seus livros, em voz alta.</p>
+    </div>
+
+    <div class="login-card">
+        <h2>Bem-vindo!</h2>
+        <p class="subtitle">Faça login para continuar sua leitura.</p>
+
+        <form method="post" id="login-form">
+            {% csrf_token %}
+
+            {% if form.errors %}
+            <div class="alert alert-danger py-2 small rounded-3" style="background: rgba(220, 53, 69, 0.2); border-color: rgba(220, 53, 69, 0.4); color: #ffcccc;">
+                <i class="bi bi-exclamation-triangle me-1"></i>
+                Usuário ou senha inválidos.
+            </div>
+            {% endif %}
+
+            <div class="mb-3">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                    <input type="text" name="username" id="id_username"
+                           class="form-control" placeholder="E-mail"
+                           autofocus required>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                    <input type="password" name="password" id="id_password"
+                           class="form-control" placeholder="Senha" required>
+                    <span class="input-group-text end-icon" onclick="togglePassword()">
+                        <i class="bi bi-eye" id="togglePasswordIcon"></i>
+                    </span>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="rememberMe">
+                    <label class="form-check-label" for="rememberMe">
+                        Lembrar-me
+                    </label>
+                </div>
+                <a href="{% url 'accounts:password_reset' %}" class="forgot-password">Esqueci minha senha</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 d-flex justify-content-between align-items-center">
+                <span style="opacity: 0;">&rarr;</span> <!-- spacer -->
+                <span class="mx-auto">Entrar</span>
+                <i class="bi bi-arrow-right"></i>
+            </button>
+        </form>
+
+        <div class="register-link">
+            Não tem uma conta? <a href="{% url 'accounts:register' %}">Criar conta</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function togglePassword() {
+        const passwordInput = document.getElementById('id_password');
+        const icon = document.getElementById('togglePasswordIcon');
+        
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            icon.classList.remove('bi-eye');
+            icon.classList.add('bi-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            icon.classList.remove('bi-eye-slash');
+            icon.classList.add('bi-eye');
+        }
+    }
+</script>
+{% endblock %}

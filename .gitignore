@@ -1,0 +1,119 @@
+# =============================================================================
+# .gitignore — OradorPDF (Django)
+# Boas práticas para repo público: nada de secrets, DBs, mídia uploads,
+# venvs, caches, IDEs ou artefatos de build.
+# =============================================================================
+
+# --- Secrets & variáveis de ambiente ---
+.env
+.env.local
+.env.*.local
+*.env
+secrets.json
+
+# --- Banco de dados SQLite ---
+*.sqlite3
+*.sqlite3-journal
+db.sqlite3
+db.sqlite3.bak
+
+# --- Mídia enviada por usuários (uploads) ---
+/media/
+media/
+/media/pdfs/*
+!/media/pdfs/.gitkeep
+/staticfiles/
+static_collected/
+
+# --- Arquivos estáticos coletados / temporários ---
+*.log
+*.pid
+*.swo
+*.swp
+*~
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# --- Virtualenvs ---
+venv/
+env/
+ENV/
+.venv/
+.env/
+
+# --- Testes & cobertura ---
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# --- Type checkers / linters ---
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+# --- Django específico ---
+local_settings.py
+*.sqlite
+*.sql.bak
+/migrations/*_backup*.py
+
+# --- Editores / IDEs ---
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.cursor/
+.fleet/
+*.iml
+
+# --- Sistemas operacionais ---
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Pip / Poetry / Pipenv ---
+Pipfile.lock
+poetry.lock
+pip-log.txt
+pip-delete-this-directory.txt
+
+# --- Outros projetos/arquivos comuns ---
+/node_modules/
+yarn-error.log

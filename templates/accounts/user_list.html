@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Usuários — OradorPDF{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-4">
+    <h1 class="h3 mb-2 mb-sm-0"><i class="bi bi-people me-2"></i>Usuários</h1>
+    <a href="{% url 'accounts:user_create' %}" class="btn btn-primary">
+        <i class="bi bi-person-plus me-1"></i>Novo Usuário
+    </a>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0" id="users-table">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Usuário</th>
+                    <th class="d-none d-md-table-cell">E-mail</th>
+                    <th class="d-none d-lg-table-cell">Nome</th>
+                    <th class="text-end">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user_item in users %}
+                <tr>
+                    <td>{{ user_item.id }}</td>
+                    <td>
+                        <i class="bi bi-person-circle text-muted me-1"></i>
+                        {{ user_item.username }}
+                    </td>
+                    <td class="d-none d-md-table-cell">{{ user_item.email|default:"—" }}</td>
+                    <td class="d-none d-lg-table-cell">
+                        {{ user_item.first_name }} {{ user_item.last_name }}
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <a href="{% url 'accounts:user_detail' user_item.id %}"
+                           class="btn btn-sm btn-outline-primary" title="Ver">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        <a href="{% url 'accounts:user_update' user_item.id %}"
+                           class="btn btn-sm btn-outline-secondary" title="Editar">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a href="{% url 'accounts:user_delete' user_item.id %}"
+                           class="btn btn-sm btn-outline-danger" title="Excluir">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">
+                        <i class="bi bi-inbox display-6 d-block mb-2"></i>
+                        Nenhum usuário encontrado.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

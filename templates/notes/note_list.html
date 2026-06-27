@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}Notepad — Minhas Anotações{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-4">
+    <h1 class="h3 mb-2 mb-sm-0">
+        <i class="bi bi-journal-text me-2"></i>Minhas Anotações
+    </h1>
+    <a href="{% url 'notes:note_create' %}" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i>Nova Anotação
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0" id="notes-table">
+                <thead class="table-light">
+                    <tr>
+                        <th>Título</th>
+                        <th class="d-none d-md-table-cell">PDF Relacionado</th>
+                        <th class="d-none d-lg-table-cell text-center">Página</th>
+                        <th class="d-none d-md-table-cell">Atualizado em</th>
+                        <th class="text-end">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for note in notes %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'notes:note_detail' note.id %}" class="text-decoration-none fw-semibold">
+                                {{ note.title }}
+                            </a>
+                        </td>
+                        <td class="d-none d-md-table-cell">
+                            {% if note.pdf %}
+                                <a href="{% url 'orador:pdf_detail' note.pdf.id %}" class="text-decoration-none text-muted">
+                                    <i class="bi bi-file-earmark-pdf text-danger me-1"></i>{{ note.pdf.title }}
+                                </a>
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+                        <td class="d-none d-lg-table-cell text-center">
+                            {% if note.page %}
+                                <span class="badge bg-secondary rounded-pill">p. {{ note.page }}</span>
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+                        <td class="d-none d-md-table-cell text-muted small">
+                            {{ note.updated_at|date:"d/m/y H:i" }}
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <a href="{% url 'notes:note_detail' note.id %}" class="btn btn-sm btn-outline-primary" title="Ler">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a href="{% url 'notes:note_update' note.id %}" class="btn btn-sm btn-outline-secondary" title="Editar">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a href="{% url 'notes:note_delete' note.id %}" class="btn btn-sm btn-outline-danger" title="Excluir">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-5">
+                            <i class="bi bi-journal-x display-4 d-block mb-3"></i>
+                            Nenhuma anotação encontrada.<br>
+                            <a href="{% url 'notes:note_create' %}" class="btn btn-primary btn-sm mt-3">
+                                Criar primeira anotação
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
